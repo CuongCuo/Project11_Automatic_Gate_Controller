@@ -1,0 +1,9 @@
+
+State Machine - |automatic_gate_top|gate_fsm:u_gate_fsm|state_reg
+Name state_reg.ST_FAULT state_reg.ST_OBSTACLE_PAUSE state_reg.ST_CLOSING state_reg.ST_OPEN state_reg.ST_OPENING state_reg.ST_CLOSED 
+state_reg.ST_CLOSED 0 0 0 0 0 0 
+state_reg.ST_OPENING 0 0 0 0 1 1 
+state_reg.ST_OPEN 0 0 0 1 0 1 
+state_reg.ST_CLOSING 0 0 1 0 0 1 
+state_reg.ST_OBSTACLE_PAUSE 0 1 0 0 0 1 
+state_reg.ST_FAULT 1 0 0 0 0 1 

@@ -1,0 +1,4 @@
+QUARTUS_VERSION = "20.1"
+DATE = "08:57:00 December 09, 2026"
+
+PROJECT_REVISION = "automatic_gate_controller"

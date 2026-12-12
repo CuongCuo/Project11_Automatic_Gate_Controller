@@ -1,0 +1,337 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dC:/Users/Cuong/OneDrive/Desktop/HOCTAP~1/NAM2KI~1/INTS(2~1.ECE/PROJEC~1/sim
+Eautomatic_gate_top
+Z1 w1797093166
+Z2 DPx3 std 6 textio 0 22 zE1`LPoLg^DX3Oz^4Fj1K3
+Z3 DPx4 ieee 14 std_logic_1164 0 22 eNV`TJ_GofJTzYa?f<@Oe1
+R0
+Z4 8..\rtl\automatic_gate_top.vhd
+Z5 F..\rtl\automatic_gate_top.vhd
+l0
+L12
+V=9T;lmo:cQiMQk_c^8ifm2
+!s100 7ZBcPl@n7GI:z8Mnnc4>63
+Z6 OV;C;10.5b;63
+31
+Z7 !s110 1797093226
+!i10b 1
+Z8 !s108 1797093226.000000
+Z9 !s90 -93|..\rtl\input_sync.vhd|..\rtl\debouncer.vhd|..\rtl\edge_detector.vhd|..\rtl\delay_timer.vhd|..\rtl\gate_fsm.vhd|..\rtl\gate_datapath.vhd|..\rtl\automatic_gate_top.vhd|..\tb\tb_automatic_gate.vhd|
+Z10 !s107 ..\tb\tb_automatic_gate.vhd|..\rtl\automatic_gate_top.vhd|..\rtl\gate_datapath.vhd|..\rtl\gate_fsm.vhd|..\rtl\delay_timer.vhd|..\rtl\edge_detector.vhd|..\rtl\debouncer.vhd|..\rtl\input_sync.vhd|
+!i113 1
+o-93
+Z11 tExplicit 1 CvgOpt 0
+Astructural
+Z12 DEx4 work 13 gate_datapath 0 22 TB6W7bzQADBN`WaS0H8:z2
+Z13 DEx4 work 8 gate_fsm 0 22 zE9bT`eR?4GlH@MT?VCHW1
+Z14 DEx4 work 13 edge_detector 0 22 ]6CRa`>1W_1Oc__0nE;iL3
+Z15 DPx4 ieee 11 numeric_std 0 22 :ASDNFgHXf_ih3J@9F3Ze1
+Z16 DEx4 work 9 debouncer 0 22 k@iWmgh1CdjFUFF>8QLBi1
+Z17 DEx4 work 10 input_sync 0 22 ?SfUUhAjPj=<fHc13UW`H2
+R2
+R3
+Z18 DEx4 work 18 automatic_gate_top 0 22 =9T;lmo:cQiMQk_c^8ifm2
+l55
+L35
+V3HVLjGN2_AMK1N]:cc=fl2
+!s100 AN8kB93lWDP9KD5Aimm@j1
+R6
+31
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+o-93
+R11
+Edebouncer
+Z19 w1797093134
+R15
+R2
+R3
+R0
+Z20 8..\rtl\debouncer.vhd
+Z21 F..\rtl\debouncer.vhd
+l0
+L10
+Vk@iWmgh1CdjFUFF>8QLBi1
+!s100 GFDgI6EOdYHzbH[g3XG:k3
+R6
+31
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+o-93
+R11
+Artl
+R15
+R2
+R3
+R16
+l27
+L23
+VPWRBWM6EhRGE0EcoalenG1
+!s100 hanSD@odciPTBJljIi6jI0
+R6
+31
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+o-93
+R11
+Edelay_timer
+R19
+R15
+R2
+R3
+R0
+Z22 8..\rtl\delay_timer.vhd
+Z23 F..\rtl\delay_timer.vhd
+l0
+L10
+Vn4`dW]1FJ2cITkMXHKLHc3
+!s100 D`Y0UKP_?9][VCkE59ZgF3
+R6
+31
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+o-93
+R11
+Artl
+R15
+R2
+R3
+Z24 DEx4 work 11 delay_timer 0 22 n4`dW]1FJ2cITkMXHKLHc3
+l26
+L23
+V5n>CU=EnaH6E70CMVSKM90
+!s100 ?BKf:2Zi>24WO:MQD0@=W3
+R6
+31
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+o-93
+R11
+Eedge_detector
+R19
+R2
+R3
+R0
+Z25 8..\rtl\edge_detector.vhd
+Z26 F..\rtl\edge_detector.vhd
+l0
+L9
+V]6CRa`>1W_1Oc__0nE;iL3
+!s100 AcIjCkJFigQil7SaGE^T83
+R6
+31
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+o-93
+R11
+Artl
+R2
+R3
+R14
+l21
+L18
+V6ZoimB=9T?h2mA3`oQ4PI1
+!s100 642VEcS==Cj>oX^:i;Am30
+R6
+31
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+o-93
+R11
+Egate_datapath
+R1
+R2
+R3
+R0
+Z27 8..\rtl\gate_datapath.vhd
+Z28 F..\rtl\gate_datapath.vhd
+l0
+L9
+VTB6W7bzQADBN`WaS0H8:z2
+!s100 l0O;?0IW1Z^8878L?_=lD3
+R6
+31
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+o-93
+R11
+Artl
+R15
+R24
+R2
+R3
+R12
+l36
+L35
+VTdbcPeYNi[XzCd8Az5^n@0
+!s100 0]82XE0n5U2ej3No7iGH?0
+R6
+31
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+o-93
+R11
+Egate_fsm
+R1
+R2
+R3
+R0
+Z29 8..\rtl\gate_fsm.vhd
+Z30 F..\rtl\gate_fsm.vhd
+l0
+L10
+VzE9bT`eR?4GlH@MT?VCHW1
+!s100 2XW<@=C=UCd:>d0[>4>:01
+R6
+31
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+o-93
+R11
+Artl
+R2
+R3
+R13
+l42
+L29
+VAQZeNY:[zUF>WK2CERk_42
+!s100 hiKnPhADMPGD^Q=Oh`dVX1
+R6
+31
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+o-93
+R11
+Einput_sync
+R19
+R2
+R3
+R0
+Z31 8..\rtl\input_sync.vhd
+Z32 F..\rtl\input_sync.vhd
+l0
+L9
+V?SfUUhAjPj=<fHc13UW`H2
+!s100 ;MN7lz_VA5C6]l:ac<]b72
+R6
+31
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+o-93
+R11
+Artl
+R2
+R3
+R17
+l29
+L21
+VnILfTXjlgA@9ziC6@O3VA2
+!s100 @H^kjD39h[?U8>?DOzaT_1
+R6
+31
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+o-93
+R11
+Etb_automatic_gate
+Z33 w1797093197
+R15
+R2
+R3
+R0
+Z34 8..\tb\tb_automatic_gate.vhd
+Z35 F..\tb\tb_automatic_gate.vhd
+l0
+L11
+V^]X3F3eakKkj=XIhz6@UL0
+!s100 H3jIb3gjI0PTiOGO2:I_=3
+R6
+31
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+o-93
+R11
+Asim
+R18
+R15
+R2
+R3
+DEx4 work 17 tb_automatic_gate 0 22 ^]X3F3eakKkj=XIhz6@UL0
+l64
+L14
+VEkC@G<AG0DAZ6?Mnn@Bjb3
+!s100 =2[gCM[jUcDB[cnQGHY6b0
+R6
+31
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+o-93
+R11

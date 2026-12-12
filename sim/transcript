@@ -1,0 +1,66 @@
+# vsim -c -do "run -all; quit -f" work.tb_automatic_gate 
+# Start time: 23:33:47 on Dec 12,2026
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading work.tb_automatic_gate(sim)
+# Loading work.automatic_gate_top(structural)
+# Loading work.input_sync(rtl)
+# Loading work.debouncer(rtl)
+# Loading work.edge_detector(rtl)
+# Loading work.gate_fsm(rtl)
+# Loading work.gate_datapath(rtl)
+# Loading work.delay_timer(rtl)
+# run -all
+# ** Note: === Starting Automatic Gate Controller Testbench (Project 11) ===
+#    Time: 0 ps  Iteration: 0  Instance: /tb_automatic_gate
+# ** Note: [PASS] TC1: Reset initializes to ST_CLOSED with motors OFF
+#    Time: 131 ns  Iteration: 0  Instance: /tb_automatic_gate
+# ** Note: [PASS] TC2: Mechanical bounce (< 5 cycles) rejected; gate remains ST_CLOSED
+#    Time: 431 ns  Iteration: 0  Instance: /tb_automatic_gate
+# ** Note: [PASS] TC3a: Valid button press transitions ST_CLOSED -> ST_OPENING
+#    Time: 931 ns  Iteration: 0  Instance: /tb_automatic_gate
+# ** Note: [PASS] TC3b: Long button hold/release stays cleanly in ST_OPENING
+#    Time: 1131 ns  Iteration: 0  Instance: /tb_automatic_gate
+# ** Note: [PASS] TC3c: Obstacle while OPENING does NOT stop or reverse gate
+#    Time: 1251 ns  Iteration: 0  Instance: /tb_automatic_gate
+# ** Note: [PASS] TC3d: Button press during OPENING ignored to protect motor
+#    Time: 1731 ns  Iteration: 0  Instance: /tb_automatic_gate
+# ** Note: [PASS] TC3e: Reaching limit_open transitions ST_OPENING -> ST_OPEN
+#    Time: 1811 ns  Iteration: 0  Instance: /tb_automatic_gate
+# ** Note: [PASS] TC4a: Button press in ST_OPEN transitions to ST_CLOSING
+#    Time: 2211 ns  Iteration: 0  Instance: /tb_automatic_gate
+# ** Note: [PASS] TC4b: Reaching limit_close transitions ST_CLOSING -> ST_CLOSED
+#    Time: 2411 ns  Iteration: 0  Instance: /tb_automatic_gate
+# ** Note: [PASS] TC5a: Gate back at ST_OPEN before obstacle test
+#    Time: 2971 ns  Iteration: 0  Instance: /tb_automatic_gate
+# ** Note: [PASS] TC5b: Gate is ST_CLOSING before obstacle appears
+#    Time: 3471 ns  Iteration: 0  Instance: /tb_automatic_gate
+# ** Note: [PASS] TC5c: Obstacle triggers ST_OBSTACLE_PAUSE with both motors OFF and alarm ON
+#    Time: 3530 ns  Iteration: 3  Instance: /tb_automatic_gate
+# ** Note: [PASS] TC5d: Gate keeps pausing even after obstacle clears mid-timer
+#    Time: 3631 ns  Iteration: 0  Instance: /tb_automatic_gate
+# ** Note: [PASS] TC5e: After exact 1s pause (20 cycles), gate auto-reverses to ST_OPENING
+#    Time: 3930 ns  Iteration: 3  Instance: /tb_automatic_gate
+# ** Note: [PASS] TC5f: Auto-reversed gate reaches ST_OPEN
+#    Time: 4011 ns  Iteration: 0  Instance: /tb_automatic_gate
+# ** Note: [PASS] TC6a: Persistent obstacle puts closing gate into ST_OBSTACLE_PAUSE
+#    Time: 4470 ns  Iteration: 3  Instance: /tb_automatic_gate
+# ** Note: [PASS] TC6b: Even with persistent obstacle, gate auto-reverses to ST_OPENING after 1s
+#    Time: 4870 ns  Iteration: 3  Instance: /tb_automatic_gate
+# ** Note: [PASS] TC7a: Dual limit switches active triggers ST_FAULT with motors OFF and fault_led ON
+#    Time: 5031 ns  Iteration: 0  Instance: /tb_automatic_gate
+# ** Note: [PASS] TC7b: Cannot exit ST_FAULT while dual limit fault persists
+#    Time: 5431 ns  Iteration: 0  Instance: /tb_automatic_gate
+# ** Note: [PASS] TC7c: Gate waits safely in ST_FAULT until operator acknowledgement
+#    Time: 5511 ns  Iteration: 0  Instance: /tb_automatic_gate
+# ** Note: [PASS] TC7d: Operator button after fault clears safely transitions to ST_OPENING
+#    Time: 5911 ns  Iteration: 0  Instance: /tb_automatic_gate
+# ** Note: [PASS] TC8: In ST_OPEN with limit_close already '1', button goes safely to ST_CLOSED without running motor
+#    Time: 6511 ns  Iteration: 0  Instance: /tb_automatic_gate
+# ** Note: === Simulation Finished: PASS = 22, FAIL = 0 ===
+#    Time: 6611 ns  Iteration: 0  Instance: /tb_automatic_gate
+#  quit -f
+# End time: 23:33:48 on Dec 12,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
