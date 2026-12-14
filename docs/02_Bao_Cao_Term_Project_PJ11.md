@@ -2,7 +2,7 @@
 
 **Đề tài 11:** Bộ điều khiển cửa cuốn / Cổng tự động thông minh (*Automatic Gate Controller*)  
 **Ngôn ngữ thiết kế:** VHDL (chuẩn thiết kế đồng bộ, phân cấp cấu trúc)  
-**Công cụ kiểm chứng & tổng hợp:** ModelSim Intel FPGA Edition 10.5b & Quartus Prime 25.1std.0 Lite Edition  
+**Công cụ kiểm chứng & mô phỏng:** ModelSim Intel FPGA Edition 10.5b  
 
 ---
 
@@ -27,7 +27,7 @@ Top-level entity [`automatic_gate_top`](../rtl/automatic_gate_top.vhd) kết n�
 
 ---
 
-## Phần 2. Phân Tích Mã Nguồn VHDL & Kết Quả Tổng Hợp RTL (30%)
+## Phần 2. Phân Tích Mã Nguồn VHDL Chuẩn Đồng Bộ (30%)
 
 ### 2.1. Tuân thủ chuẩn thiết kế đồng bộ & Không tạo latch ngoài ý muốn
 - **100% đồng bộ xung nhịp**: Toàn bộ các phần tử nhớ sử dụng `if rising_edge(clk) then` với Reset đồng bộ (`if rst = '1' then`).
@@ -35,30 +35,17 @@ Top-level entity [`automatic_gate_top`](../rtl/automatic_gate_top.vhd) kết n�
   - Trong `gate_fsm.vhd`, khối tổ hợp `next_state` và ngõ ra `ctrl_*` gán giá trị mặc định cho toàn bộ 8 tín hiệu ở đầu `process` và có nhánh `when others =>` trong `case`.
   - Trong `gate_datapath.vhd`, bộ giải mã 7 đoạn có đầy đủ các nhánh và `when others => seg7_status <= "1111111"`.
 - **Phân cấp cấu trúc**: `automatic_gate_top` sử dụng kiến trúc `structural`, ánh xạ từng module con qua `entity work.<module> port map (...)`.
+- **Biên dịch sạch trên ModelSim (`vcom -93`)**: Tất cả 7 file RTL và Testbench đều biên dịch với **`0 errors, 0 warnings`**.
 
-### 2.2. Kết quả tổng hợp từ Quartus Prime (Cyclone V `5CGXFC7C7F23C8`)
-Kết quả trích xuất trực tiếp từ file báo cáo tổng hợp [automatic_gate_controller.map.rpt](../quartus/output_files/automatic_gate_controller.map.rpt):
-- **Trạng thái tổng hợp**: `Successful — 0 errors, 3 warnings` (không có bất kỳ cảnh báo `latch` nào).
-  - Cảnh báo duy nhất liên quan chân I/O là `Pin "seg7_status[4]" is stuck at GND` — đúng về mặt logic vì thanh `e` (bit 4 của `gfedcba`, tích cực mức thấp) luôn sáng (`'0'`) trong cả 6 ký tự `C, U, O, d, P, E`.
-- **Tài nguyên phần cứng sử dụng**:
-  - Tổng số Flip-Flop (Dedicated logic registers): **63** (trong đó 60 thanh ghi dùng Synchronous Clear, **0 Asynchronous Clear**, **0 Latch**).
-  - Tổng số Combinational ALUTs: **101** (~63 ALMs).
-  - Tổng số chân I/O: **22** (6 ngõ vào, 16 ngõ ra).
-  - Mã hóa FSM được Quartus tối ưu tự động sang **One-Hot** (6 thanh ghi cho 6 trạng thái trong `gate_fsm`).
+### 2.2. Bảng phân bổ khối chức năng trong phân cấp thiết kế
 
-| Thực thể trong phân cấp | Combinational ALUTs | Dedicated Logic Registers | Chức năng phân bổ thanh ghi |
-| :--- | :---: | :---: | :--- |
-| `input_sync` (x4) | 0 | 8 (2 x 4) | Đồng bộ 2 tầng FF cho 4 tín hiệu vào |
-| `debouncer` | 27 | 21 | Bộ đếm 20-bit + 1 FF `clean_reg` |
-| `edge_detector` | 1 | 2 | `prev_sig` + `pulse_reg` |
-| `gate_fsm` | 24 | 6 | Thanh ghi trạng thái One-Hot (6 trạng thái) |
-| `gate_datapath` (`delay_timer`) | 49 (41) | 26 (26) | Bộ đếm trễ 26-bit (đếm 50,000,000 chu kỳ) |
-| **Tổng cộng (`automatic_gate_top`)** | **101** | **63** | **0 Latch, 0 DSP, 0 Block Memory** |
-
-> **Hướng dẫn chụp Sơ đồ khối RTL (RTL Schematic) cho báo cáo nộp:**
-> 1. Mở Quartus Prime, chọn **File → Open Project** → trỏ tới `quartus/automatic_gate_controller.qpf`.
-> 2. Chọn **Tools → Netlist Viewers → RTL Viewer**.
-> 3. Chụp màn hình sơ đồ mức đỉnh (`automatic_gate_top`) và mở rộng (`+`) vào `u_gate_fsm` và `u_gate_datapath` để đính kèm vào bản nộp cuối cùng.
+| Thực thể trong phân cấp | Vai trò chính | Phần tử nhớ / Logic tiêu biểu |
+| :--- | :--- | :--- |
+| `input_sync` (x4) | Đồng bộ 2 tầng FF cho 4 tín hiệu vào | 8 Flip-Flop (`sync_ff1`, `sync_ff2` × 4) |
+| `debouncer` | Lọc dội phím cơ học | Bộ đếm chu kỳ ổn định + thanh ghi `clean_reg` |
+| `edge_detector` | Tạo xung đơn 1 clock ở cạnh lên | 2 Flip-Flop (`prev_sig` + `pulse_reg`) |
+| `gate_fsm` | Khối điều khiển Moore FSM 6 trạng thái | Thanh ghi trạng thái `state_reg` + logic tổ hợp `next_state` |
+| `gate_datapath` (`delay_timer`) | Định thời 1s, khóa chéo motor & giải mã LED | Bộ đếm trễ `cnt_reg`, khóa chéo an toàn, giải mã 7 đoạn |
 
 ---
 
@@ -104,13 +91,13 @@ Log đầy đủ lưu tại [`transcript.log`](../sim/transcript.log):
 
 ## Phần 4. Hướng Dẫn Demo Trực Tiếp & Câu Hỏi Vấn Đáp Ôn Tập (20%)
 
-### 4.1. Thao tác Demo nhanh trên ModelSim & Quartus
+### 4.1. Thao tác Demo nhanh trên ModelSim
 - **Chạy mô phỏng dạng sóng trực quan trên ModelSim GUI**:
   Nháy đúp file [`sim/open_gui_wave.bat`](../sim/open_gui_wave.bat). Script tự động xử lý đường dẫn ngắn ASCII (tránh lỗi ký tự tiếng Việt của ModelSim), biên dịch, chạy mô phỏng và phân nhóm sẵn 4 nhóm tín hiệu trên cửa sổ Wave.
 - **Chạy kiểm chứng dòng lệnh (Self-checking)**:
   Chạy [`sim/run_sim.bat`](../sim/run_sim.bat) để xem báo cáo `PASS = 22, FAIL = 0`.
-- **Xem RTL Schematic trên Quartus Prime**:
-  Mở `quartus/automatic_gate_controller.qpf` trong Quartus Prime → **Tools → Netlist Viewers → RTL Viewer**.
+- **Xem hướng dẫn chi tiết cho người mới**:
+  Tham khảo [`04_Tutorial_Chay_Demo_ModelSim.md`](04_Tutorial_Chay_Demo_ModelSim.md).
 
 ### 4.2. Bộ câu hỏi vấn đáp thường gặp & Gợi ý trả lời
 1. **Tại sao phải dùng `input_sync` (2 tầng Flip-Flop) trước `debouncer` và FSM?**
@@ -118,7 +105,7 @@ Log đầy đủ lưu tại [`transcript.log`](../sim/transcript.log):
 2. **Nếu người dùng nhấn giữ nút bấm liên tục thì cổng có bị mở rồi đóng liên tục không?**
    → Không. Khối `edge_detector` chỉ tạo duy nhất 1 xung `btn_pulse` dài 1 chu kỳ clock khi phát hiện cạnh lên của `btn_clean`. Muốn thực hiện bước tiếp theo, người dùng phải nhả nút rồi nhấn lại.
 3. **Cách đảm bảo không tạo Latch ngoài ý muốn trong VHDL?**
-   → Tách riêng thanh ghi đồng bộ (`if rising_edge(clk)`) và khối tổ hợp; ở đầu `process` tổ hợp luôn gán giá trị mặc định cho mọi tín hiệu đầu ra/biến trạng thái kế tiếp và luôn có nhánh `when others =>` trong `case`. Thực tế tổng hợp Quartus ghi nhận **0 latch**.
+   → Tách riêng thanh ghi đồng bộ (`if rising_edge(clk)`) và khối tổ hợp; ở đầu `process` tổ hợp luôn gán giá trị mặc định cho mọi tín hiệu đầu ra/biến trạng thái kế tiếp và luôn có nhánh `when others =>` trong `case`, nên mạch không bao giờ sinh ra Latch ngoài ý muốn.
 4. **Cơ chế nào bảo vệ H-bridge / động cơ không bị chập mạch khi cả `motor_open` và `motor_close` cùng lên `'1'`?**
    → Hai lớp bảo vệ: (1) FSM Moore tách biệt hai trạng thái `ST_OPENING` và `ST_CLOSING`; (2) Mạch khóa chéo phần cứng (Hardware Interlock) trong `gate_datapath`: `motor_open <= ctrl_motor_open and (not ctrl_motor_close) and (not ctrl_fault)`.
 5. **Nếu gặp vật cản khi đang mở (`ST_OPENING`) thì hệ thống xử lý thế nào?**

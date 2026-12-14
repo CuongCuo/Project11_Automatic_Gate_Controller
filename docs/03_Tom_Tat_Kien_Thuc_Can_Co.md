@@ -73,7 +73,7 @@ Tài liệu này giải thích ngắn gọn, bình dân toàn bộ kiến thức
 ### 3.8. Latch là gì và vì sao phải tránh?
 - **Latch** là phần tử nhớ không mong muốn, rất dễ gây lỗi thời gian (timing) trên FPGA.
 - Trong `process` tổ hợp (không có `rising_edge(clk)`), nếu viết `if` mà thiếu `else` hoặc `case` thiếu `when others`, trình biên dịch sẽ tự tạo Latch để "nhớ tạm" giá trị cũ.
-- **Cách code dự án phòng tránh Latch (đã đạt 0 Latch trên Quartus):**
+- **Cách code dự án phòng tránh Latch:**
   1. Luôn gán giá trị mặc định cho **toàn bộ** ngõ ra và `next_state` ngay đầu `process` tổ hợp.
   2. Luôn có nhánh `when others =>` trong lệnh `case`.
 
@@ -119,7 +119,7 @@ Tài liệu này giải thích ngắn gọn, bình dân toàn bộ kiến thức
 2. **Nếu giữ lì nút bấm 5 giây thì cửa có mở rồi đóng liên tục không?**
    > Không. Vì sau `debouncer` có khối `edge_detector` chỉ tạo đúng 1 xung `btn_pulse` rộng 1 chu kỳ clock tại thời điểm bắt đầu nhấn. Muốn chuyển trạng thái tiếp theo phải nhả nút rồi nhấn lại.
 3. **Code làm thế nào để không bị tạo Latch?**
-   > Em tách riêng phần nhớ đồng bộ (`rising_edge(clk)`) và phần tổ hợp; trong phần tổ hợp luôn gán giá trị mặc định ở đầu `process` và luôn có `when others` trong `case`. Tổng hợp Quartus báo **0 Latch**.
+   > Em tách riêng phần nhớ đồng bộ (`rising_edge(clk)`) và phần tổ hợp; trong phần tổ hợp luôn gán giá trị mặc định ở đầu `process` và luôn có `when others` trong `case`, nên mạch không bao giờ sinh ra Latch ngoài ý muốn.
 4. **Cơ chế an toàn nào bảo vệ động cơ không bị chập 2 chiều?**
    > Có 2 lớp bảo vệ: (1) FSM Moore tách riêng trạng thái `ST_OPENING` và `ST_CLOSING`; (2) Trong `gate_datapath` có mạch khóa chéo phần cứng (`and not`) cấm tuyệt đối `motor_open` và `motor_close` cùng bằng `'1'`.
 5. **Khi đang mở cửa mà gặp vật cản thì sao?**

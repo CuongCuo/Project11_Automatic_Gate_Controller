@@ -22,10 +22,6 @@ architecture rtl of input_sync is
     -- 2 thanh ghi (Flip-Flop) nối tiếp nhau
     signal sync_ff1 : std_logic := G_RESET_VAL;
     signal sync_ff2 : std_logic := G_RESET_VAL;
-
-    -- Chỉ thị cho Quartus nhận diện đây là mạch đồng bộ 2 tầng
-    attribute altera_attribute : string;
-    attribute altera_attribute of sync_ff1 : signal is "-name SYNCHRONIZER_IDENTIFICATION FORCED_IF_ASYNCHRONOUS";
 begin
     process (clk)
     begin
