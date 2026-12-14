@@ -7,7 +7,7 @@ z2
 !i10e 25
 !i10f 100
 cModel Technology
-Z0 dc:/Users/Cuong/OneDrive/Desktop/HOCTAP~1/NAM2KI~1/INTS(2~1.ECE/PROJEC~1/sim
+Z0 dC:/Users/Cuong/OneDrive/Desktop/HOCTAP~1/NAM2KI~1/INTS(2~1.ECE/PROJEC~1/sim
 Eautomatic_gate_top
 Z1 w1797093166
 Z2 DPx3 std 6 textio 0 22 zE1`LPoLg^DX3Oz^4Fj1K3
@@ -21,9 +21,9 @@ V=9T;lmo:cQiMQk_c^8ifm2
 !s100 7ZBcPl@n7GI:z8Mnnc4>63
 Z6 OV;C;10.5b;63
 31
-Z7 !s110 1797257596
+Z7 !s110 1797258742
 !i10b 1
-Z8 !s108 1797257596.000000
+Z8 !s108 1797258742.000000
 Z9 !s90 -93|..\rtl\input_sync.vhd|..\rtl\debouncer.vhd|..\rtl\edge_detector.vhd|..\rtl\delay_timer.vhd|..\rtl\gate_fsm.vhd|..\rtl\gate_datapath.vhd|..\rtl\automatic_gate_top.vhd|..\tb\tb_automatic_gate.vhd|
 Z10 !s107 ..\tb\tb_automatic_gate.vhd|..\rtl\automatic_gate_top.vhd|..\rtl\gate_datapath.vhd|..\rtl\gate_fsm.vhd|..\rtl\delay_timer.vhd|..\rtl\edge_detector.vhd|..\rtl\debouncer.vhd|..\rtl\input_sync.vhd|
 !i113 1
@@ -45,7 +45,7 @@ V3HVLjGN2_AMK1N]:cc=fl2
 !s100 AN8kB93lWDP9KD5Aimm@j1
 R6
 31
-Z19 !s110 1797257597
+R7
 !i10b 1
 R8
 R9
@@ -54,13 +54,13 @@ R10
 o-93
 R11
 Edebouncer
-Z20 w1797093134
+Z19 w1797093134
 R15
 R2
 R3
 R0
-Z21 8..\rtl\debouncer.vhd
-Z22 F..\rtl\debouncer.vhd
+Z20 8..\rtl\debouncer.vhd
+Z21 F..\rtl\debouncer.vhd
 l0
 L10
 Vk@iWmgh1CdjFUFF>8QLBi1
@@ -95,13 +95,13 @@ R10
 o-93
 R11
 Edelay_timer
-R20
+R19
 R15
 R2
 R3
 R0
-Z23 8..\rtl\delay_timer.vhd
-Z24 F..\rtl\delay_timer.vhd
+Z22 8..\rtl\delay_timer.vhd
+Z23 F..\rtl\delay_timer.vhd
 l0
 L10
 Vn4`dW]1FJ2cITkMXHKLHc3
@@ -120,7 +120,7 @@ Artl
 R15
 R2
 R3
-Z25 DEx4 work 11 delay_timer 0 22 n4`dW]1FJ2cITkMXHKLHc3
+Z24 DEx4 work 11 delay_timer 0 22 n4`dW]1FJ2cITkMXHKLHc3
 l26
 L23
 V5n>CU=EnaH6E70CMVSKM90
@@ -136,12 +136,12 @@ R10
 o-93
 R11
 Eedge_detector
-R20
+R19
 R2
 R3
 R0
-Z26 8..\rtl\edge_detector.vhd
-Z27 F..\rtl\edge_detector.vhd
+Z25 8..\rtl\edge_detector.vhd
+Z26 F..\rtl\edge_detector.vhd
 l0
 L9
 V]6CRa`>1W_1Oc__0nE;iL3
@@ -179,8 +179,8 @@ R1
 R2
 R3
 R0
-Z28 8..\rtl\gate_datapath.vhd
-Z29 F..\rtl\gate_datapath.vhd
+Z27 8..\rtl\gate_datapath.vhd
+Z28 F..\rtl\gate_datapath.vhd
 l0
 L9
 VTB6W7bzQADBN`WaS0H8:z2
@@ -197,7 +197,7 @@ o-93
 R11
 Artl
 R15
-R25
+R24
 R2
 R3
 R12
@@ -220,8 +220,8 @@ R1
 R2
 R3
 R0
-Z30 8..\rtl\gate_fsm.vhd
-Z31 F..\rtl\gate_fsm.vhd
+Z29 8..\rtl\gate_fsm.vhd
+Z30 F..\rtl\gate_fsm.vhd
 l0
 L10
 VzE9bT`eR?4GlH@MT?VCHW1
@@ -255,12 +255,12 @@ R10
 o-93
 R11
 Einput_sync
-Z32 w1797237786
+Z31 w1797237786
 R2
 R3
 R0
-Z33 8..\rtl\input_sync.vhd
-Z34 F..\rtl\input_sync.vhd
+Z32 8..\rtl\input_sync.vhd
+Z33 F..\rtl\input_sync.vhd
 l0
 L9
 V?SfUUhAjPj=<fHc13UW`H2
@@ -294,20 +294,20 @@ R10
 o-93
 R11
 Etb_automatic_gate
-Z35 w1797093197
+Z34 w1797093197
 R15
 R2
 R3
 R0
-Z36 8..\tb\tb_automatic_gate.vhd
-Z37 F..\tb\tb_automatic_gate.vhd
+Z35 8..\tb\tb_automatic_gate.vhd
+Z36 F..\tb\tb_automatic_gate.vhd
 l0
 L11
 V^]X3F3eakKkj=XIhz6@UL0
 !s100 H3jIb3gjI0PTiOGO2:I_=3
 R6
 31
-R19
+Z37 !s110 1797258743
 !i10b 1
 R8
 R9
@@ -327,7 +327,7 @@ VEkC@G<AG0DAZ6?Mnn@Bjb3
 !s100 =2[gCM[jUcDB[cnQGHY6b0
 R6
 31
-R19
+R37
 !i10b 1
 R8
 R9

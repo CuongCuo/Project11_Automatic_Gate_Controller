@@ -1,5 +1,5 @@
 # vsim -c -do "run -all; quit -f" work.tb_automatic_gate 
-# Start time: 21:13:17 on Dec 14,2026
+# Start time: 21:32:24 on Dec 14,2026
 # Loading std.standard
 # Loading std.textio(body)
 # Loading ieee.std_logic_1164(body)
@@ -62,5 +62,5 @@
 # ** Note: === Simulation Finished: PASS = 22, FAIL = 0 ===
 #    Time: 6611 ns  Iteration: 0  Instance: /tb_automatic_gate
 #  quit -f
-# End time: 21:13:18 on Dec 14,2026, Elapsed time: 0:00:01
+# End time: 21:32:24 on Dec 14,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
